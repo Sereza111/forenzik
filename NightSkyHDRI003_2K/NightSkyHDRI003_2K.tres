@@ -1,0 +1,10 @@
+[gd_resource type="Sky" format=3 uid="uid://o2fr133wrdqr"]
+
+[ext_resource type="Texture2D" uid="uid://dbnyjdwoa7q8c" path="res://NightSkyHDRI003_2K/NightSkyHDRI003_2K_TONEMAPPED.jpg" id="1_panorama"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
+panorama = ExtResource("1_panorama")
+energy_multiplier = 0.85
+
+[resource]
+sky_material = SubResource("PanoramaSkyMaterial_1")

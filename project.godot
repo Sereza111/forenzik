@@ -15,6 +15,10 @@ run/main_scene="uid://bqyhf6uptp64i"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 ui_left={
