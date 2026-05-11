@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bqyhf6uptp64i"]
+
+[ext_resource type="Script" uid="uid://nqpkppuxv4og" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://dklji5bv8nkk5" path="res://pine_3.jpg" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bpt8l2eykie7m" path="res://pine.glb" id="3_tlwt5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_texture = ExtResource("1_fj7yv")
+
+[sub_resource type="BoxMesh" id="BoxMesh_gv5m4"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f3sb7"]
+size = Vector3(10, 0.1, 10)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fj7yv"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tlwt5"]
+
+[node name="World" type="Node3D" unique_id=1910762950]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1314886833]
+transform = Transform3D(0.9999706, 0.005734782, -0.005086277, -0.005718, 0.9999782, 0.0033071337, 0.0051051364, -0.0032779456, 0.99998164, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1639657965]
+material_override = SubResource("StandardMaterial3D_tlwt5")
+mesh = SubResource("BoxMesh_gv5m4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=350291683]
+shape = SubResource("BoxShape3D_f3sb7")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1090763481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_f3sb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1372899847]
+shape = SubResource("CapsuleShape3D_fj7yv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=2026515030]
+mesh = SubResource("CapsuleMesh_tlwt5")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1497220149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="pine" parent="." unique_id=726836905 instance=ExtResource("3_tlwt5")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.3, 0.30354095, 5.689)
