@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bqyhf6uptp64i"]
+
+[ext_resource type="Script" uid="uid://nqpkppuxv4og" path="res://player.gd" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://u70dpevn2oal" path="res://brown_mud_leaves_01_2k.blend/textures/brown_mud_leaves_01_diff_2k.jpg" id="2_ground"]
+[ext_resource type="PackedScene" uid="uid://bqj7pinetree1" path="res://pine_tree.tscn" id="3_pine_tree"]
+[ext_resource type="Sky" uid="uid://o2fr133wrdqr" path="res://NightSkyHDRI003_2K/NightSkyHDRI003_2K.tres" id="4_nightsky"]
+[ext_resource type="PackedScene" uid="uid://dewlio74ivm" path="res://rain_fx.tscn" id="5_rain_fx"]
+[ext_resource type="Texture2D" uid="uid://px8ptm4a3rwq" path="res://brown_mud_03_2k.blend/textures/brown_mud_03_diff_2k.jpg" id="6_mud"]
+[ext_resource type="Shader" uid="uid://dgnvx8l2r5ucs" path="res://ground_blend.gdshader" id="7_ground_shader"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = ExtResource("4_nightsky")
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.48, 0.62, 1)
+ambient_light_energy = 0.38
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_exposure = 0.58
+tonemap_white = 5.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(100, 100)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+render_priority = 0
+shader = ExtResource("7_ground_shader")
+shader_parameter/layer_a_albedo = ExtResource("2_ground")
+shader_parameter/layer_b_albedo = ExtResource("6_mud")
+shader_parameter/layer_a_tiling = Vector2(18, 18)
+shader_parameter/layer_b_tiling = Vector2(18, 18)
+shader_parameter/blend_scale = 0.22
+shader_parameter/blend_bias = 0.2
+shader_parameter/blend_contrast = 1.55
+shader_parameter/layer_b_boost = 1.95
+shader_parameter/debug_mode = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f3sb7"]
+size = Vector3(100, 2, 100)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fj7yv"]
+radius = 0.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tlwt5"]
+radius = 0.35
+
+[node name="World" type="Node3D" unique_id=374843419]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1973077690]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=150311057]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_color = Color(0.6, 0.68, 0.98, 1)
+light_energy = 0.22
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1461463636]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=2111174859]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("ShaderMaterial_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=436305048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_f3sb7")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=448563695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+floor_snap_length = 0.35
+script = ExtResource("1_f3sb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=168318087]
+shape = SubResource("CapsuleShape3D_fj7yv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1809653224]
+mesh = SubResource("CapsuleMesh_tlwt5")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1816185531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Rain" parent="." unique_id=1983661993 instance=ExtResource("5_rain_fx")]
+
+[node name="pine1" parent="." unique_id=20926869 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, 24, 0, 20)
+
+[node name="pine2" parent="." unique_id=1953275096 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -26, 0, 18)
+
+[node name="pine3" parent="." unique_id=757752260 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.985, 0, 0.174, 0, 1, 0, -0.174, 0, 0.985, 32, 0, -24)
+
+[node name="pine4" parent="." unique_id=308928105 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, -20, 0, -30)
+
+[node name="pine5" parent="." unique_id=1685011327 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.766, 0, -0.643, 0, 1, 0, 0.643, 0, 0.766, 14, 0, -36)
+
+[node name="pine6" parent="." unique_id=152556425 instance=ExtResource("3_pine_tree")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -34, 0, -12)
